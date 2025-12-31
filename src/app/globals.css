@@ -1,26 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --neon-pink: #FF007F;
+  --soft-white: #FFFFFF;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--soft-white);
+  color: #333333;
+}
+
+/* 共通のピンクボタン */
+/* v4では @apply を使う際、ユーティリティが読み込まれた後に定義する必要があります */
+@layer components {
+  .btn-pink {
+    @apply bg-[#FF007F] text-white font-bold py-3 px-8 rounded-full shadow-lg 
+           transition-all transform hover:scale-105 active:scale-95 hover:bg-[#FF3399];
+  }
 }
